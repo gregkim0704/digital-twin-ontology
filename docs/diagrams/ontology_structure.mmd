@@ -1,0 +1,62 @@
+classDiagram
+    class DigitalTwin {
+        +hasName: string
+        +hasDescription: string
+        +hasSkill: Skill[]
+        +hasKnowledge: KnowledgeItem[]
+        +hasInterest: Interest[]
+        +hasGoal: Goal[]
+    }
+    
+    class Skill {
+        +hasName: string
+        +hasLevel: int [0-10]
+        +hasDescription: string
+    }
+    
+    class KnowledgeItem {
+        +hasName: string
+        +hasDescription: string
+    }
+    
+    class BusinessConcept {
+        +hasName: string
+        +hasDescription: string
+    }
+    
+    class FinancialConcept {
+        +hasName: string
+        +hasDescription: string
+    }
+    
+    class EnergyConcept {
+        +hasName: string
+        +hasDescription: string
+    }
+    
+    class BlockchainConcept {
+        +hasName: string
+        +hasDescription: string
+    }
+    
+    class Interest {
+        +hasName: string
+        +hasDescription: string
+    }
+    
+    class Goal {
+        +hasName: string
+        +hasDescription: string
+        +hasPriority: int
+        +hasDeadline: date
+    }
+    
+    DigitalTwin "1" --> "*" Skill : hasSkill
+    DigitalTwin "1" --> "*" KnowledgeItem : hasKnowledge
+    DigitalTwin "1" --> "*" Interest : hasInterest
+    DigitalTwin "1" --> "*" Goal : hasGoal
+    
+    KnowledgeItem <|-- BusinessConcept : inherits
+    KnowledgeItem <|-- FinancialConcept : inherits
+    KnowledgeItem <|-- EnergyConcept : inherits
+    KnowledgeItem <|-- BlockchainConcept : inherits

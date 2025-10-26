@@ -1,0 +1,42 @@
+graph TB
+    subgraph "Frontend Layer"
+        UI[React Web UI<br/>Port: 5173]
+        UI_Components[UI Components<br/>- Chat Interface<br/>- Profile Display<br/>- Skill Visualization]
+    end
+    
+    subgraph "Backend Layer"
+        API[Flask API Server<br/>Port: 5000]
+        Agent[LangChain Agent<br/>Executor]
+        Tools[Agent Tools<br/>- get_skills<br/>- get_knowledge<br/>- add_knowledge<br/>- get_interests<br/>- get_goals]
+    end
+    
+    subgraph "AI Layer"
+        LLM[OpenAI GPT-4.1-mini<br/>Language Model]
+    end
+    
+    subgraph "Knowledge Layer"
+        Ontology[(Ontology<br/>digital_twin.owl<br/>RDF/OWL Format)]
+        Owlready[Owlready2<br/>Python Library]
+    end
+    
+    User([User]) -->|HTTP Request| UI
+    UI -->|REST API<br/>POST /api/chat| API
+    UI -->|GET /api/profile| API
+    
+    API -->|Invoke| Agent
+    Agent -->|Use Tools| Tools
+    Agent -->|Generate Response| LLM
+    
+    Tools -->|Query/Update| Owlready
+    Owlready -->|Read/Write| Ontology
+    
+    LLM -->|Response| Agent
+    Agent -->|JSON Response| API
+    API -->|HTTP Response| UI
+    UI -->|Display| User
+    
+    style UI fill:#61DAFB,stroke:#333,stroke-width:2px,color:#000
+    style API fill:#90EE90,stroke:#333,stroke-width:2px,color:#000
+    style Agent fill:#FFD700,stroke:#333,stroke-width:2px,color:#000
+    style LLM fill:#FF6B6B,stroke:#333,stroke-width:2px,color:#000
+    style Ontology fill:#9370DB,stroke:#333,stroke-width:2px,color:#fff

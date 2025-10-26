@@ -1,0 +1,31 @@
+sequenceDiagram
+    participant User
+    participant Frontend as React Frontend
+    participant API as Flask API
+    participant Agent as LangChain Agent
+    participant Tools as Agent Tools
+    participant Ontology as Ontology (OWL)
+    participant LLM as GPT-4.1-mini
+    
+    User->>Frontend: 입력: "내가 가진 기술을 알려줘"
+    Frontend->>API: POST /api/chat<br/>{message: "..."}
+    
+    API->>Agent: invoke(input)
+    Agent->>Agent: 입력 분석 및 작업 계획
+    
+    Agent->>LLM: 도구 선택 요청
+    LLM-->>Agent: get_skills() 도구 사용 결정
+    
+    Agent->>Tools: get_skills()
+    Tools->>Ontology: Owlready2로 조회<br/>DigitalTwin.hasSkill
+    Ontology-->>Tools: Skill 리스트 반환
+    Tools-->>Agent: JSON 형식 결과
+    
+    Agent->>LLM: 최종 응답 생성 요청<br/>(도구 결과 포함)
+    LLM-->>Agent: 자연어 응답 생성
+    
+    Agent-->>API: {output: "보유 기술: ..."}
+    API-->>Frontend: JSON Response
+    Frontend-->>User: 화면에 응답 표시
+    
+    Note over User,LLM: 전체 처리 시간: 1-3초
