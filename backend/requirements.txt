@@ -1,0 +1,6 @@
+owlready2==0.46
+langchain==0.3.13
+langchain-openai==0.2.14
+flask==3.1.0
+flask-cors==5.0.0
+openai==1.59.6
